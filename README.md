@@ -1,6 +1,15 @@
-# LocalAI Manager
+# LocalAI Studio
 
-LocalAI Manager 是一个面向 Windows x64 的便携式本地模型管理器。它复用现有的 Basalt 和 ChatboxLite 工作区，提供模型启动、串行切换、预设与回滚、分类 API、提示词版本、知识库、硬件监控、资源保护、后台服务和独立远程管理。
+LocalAI Studio 是一个面向 Windows x64 的便携式本地智能工作台。它复用现有的 Basalt 和 ChatboxLite 工作区，提供模型启动、串行切换、参数优化、预设与回滚、分类 API、提示词版本、知识库、硬件监控、资源保护、后台服务和独立远程管理。
+
+## 下载
+
+- [LocalAIStudio.exe](https://github.com/he66699/LocalAI-Studio/releases/latest/download/LocalAIStudio.exe)
+- [LocalAIStudio-windows-x64.zip](https://github.com/he66699/LocalAI-Studio/releases/latest/download/LocalAIStudio-windows-x64.zip)
+- ZIP SHA-256：`BA940B34FEAA8811FE21F6C8EB73D5636F1D67426F74E9FFDE48DFC01BD7983B`
+- EXE SHA-256：`AD7B74A50E4BAC9199F5A8321F8901D64A093B94A70EBC7CFBE273F42D0F6769`
+- Qwen4 模型下载方式：[MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md)
+- 无密钥运行数据参考：[runtime-data](runtime-data)
 
 ## 特点
 
@@ -25,7 +34,7 @@ LocalAI Manager 是一个面向 Windows x64 的便携式本地模型管理器。
 ```text
 LocalAI/
   Manager/
-    LocalAIManager.exe
+    LocalAIStudio.exe
     ...
   Basalt/
     configs/
@@ -33,7 +42,7 @@ LocalAI/
   ChatboxLite/
 ```
 
-双击 `Manager/LocalAIManager.exe`。首次启动只在 `Manager/data` 内创建本地配置。模型、原始 Basalt 配置、专家分布文件、API Key、TLS 私钥、日志和索引都不应提交到 Git。
+双击 `Manager/LocalAIStudio.exe`。首次启动只在 `Manager/data` 内创建本地配置。模型、原始 Basalt 配置、专家分布文件、API Key、TLS 私钥、日志和索引都不应提交到 Git。
 
 ## 编译与测试
 
@@ -48,13 +57,13 @@ build.cmd --ci
 界面自检：
 
 ```bat
-LocalAIManager.exe --self-test <项目内空目录>
+LocalAIStudio.exe --self-test <项目内空目录>
 ```
 
 资源采样：
 
 ```bat
-LocalAIManager.exe --measure <项目内数据目录> tray|front|monitor 60
+LocalAIStudio.exe --measure <项目内数据目录> tray|front|monitor 60
 ```
 
 两个模型的 64K 串行对照测试使用：
@@ -68,6 +77,7 @@ Basalt\.venv\Scripts\python.exe -B tests\serial_bench.py 9
 ## 项目文档
 
 - [安装与功能说明](Manager/README.md)
+- [模型下载方式](MODEL_DOWNLOAD.md)
 - [本机测试成绩](TEST_RESULTS.md)
 - [项目经验](PROJECT_EXPERIENCE.md)
 - [串行模型测试](tests/serial_bench.py)
@@ -75,4 +85,4 @@ Basalt\.venv\Scripts\python.exe -B tests\serial_bench.py 9
 
 ## 仓库范围
 
-仓库包含管理器源码、构建脚本、图标、测试脚本、测试成绩和项目经验。仓库不包含模型权重、Basalt 运行时、ChatboxLite、编译后的 EXE、`Manager/data`、API Key、证书、TLS 私钥或本机用户配置。
+仓库包含管理器源码、构建脚本、图标、模型下载脚本、测试脚本、测试成绩、项目经验，以及去除真实密钥后的运行数据参考。Windows EXE 由 GitHub Actions 从校验分块生成并发布到 `v1.0.0` Release。两个模型权重合计 64.046 GiB，继续保存在公开模型仓库中并由固定下载脚本获取。仓库不包含 Basalt 运行时、ChatboxLite、真实 API Key、证书或 TLS 私钥。

@@ -1,4 +1,5 @@
 Manager/data/
 Manager/.build/
 *.exe
+!release/LocalAIStudio.exe
 __pycache__/

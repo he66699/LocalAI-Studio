@@ -1,6 +1,6 @@
-# LocalAI Manager
+# LocalAI Studio
 
-Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 LocalAI 目录下，双击 **LocalAIManager.exe**。Windows 自带的 .NET Framework 4.8 用于界面，后台使用现有 Basalt 便携 Python。双击 build.cmd 可重新编译并运行网关测试。命令行构建可执行 build.cmd --ci。
+Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 LocalAI 目录下，双击 **LocalAIStudio.exe**。Windows 自带的 .NET Framework 4.8 用于界面，后台使用现有 Basalt 便携 Python。双击 build.cmd 可重新编译并运行网关测试。命令行构建可执行 build.cmd --ci。
 
 首次打开只创建本地配置。Manager/data 保存界面设置、预设、密钥、日志、索引和运行时临时文件。构建及自检文件放在 Manager/.build。原始启动脚本、模型、配置和专家分布文件保留在原位置。后台在 Manager/data 内为每个模型创建可写的专家分布缓存，并从预设指定的文件读取初始数据。
 
@@ -52,4 +52,4 @@ Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 Loc
 
 ## 验收
 
-build.cmd --ci 用于编译和自动测试。LocalAIManager.exe --self-test <项目内空目录> 可自检界面、预设备份和托盘，并生成 ui-test.log 和 hardware-test.log。LocalAIManager.exe --measure <项目内数据目录> tray|front|monitor 30 以秒为间隔采样界面和同一实例的后台服务。采样显示工作集、私有内存和累计 CPU 时间。
+build.cmd --ci 用于编译和自动测试。LocalAIStudio.exe --self-test <项目内空目录> 可自检界面、预设备份和托盘，并生成 ui-test.log 和 hardware-test.log。LocalAIStudio.exe --measure <项目内数据目录> tray|front|monitor 30 以秒为间隔采样界面和同一实例的后台服务。采样显示工作集、私有内存和累计 CPU 时间。

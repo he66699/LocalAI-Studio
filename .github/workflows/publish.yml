@@ -1,0 +1,64 @@
+name: Publish LocalAI Studio
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "release/parts/**"
+      - ".github/workflows/publish.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore and verify EXE
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $parts = Get-ChildItem "release/parts/LocalAIStudio-windows-x64.zip.b64.part*" |
+            Sort-Object Name
+          if ($parts.Count -ne 4) {
+            throw "Expected four EXE parts, found $($parts.Count)."
+          }
+          $encoded = ($parts | ForEach-Object { Get-Content -Raw $_.FullName }).Trim()
+          $zip = "release/LocalAIStudio-windows-x64.zip"
+          [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String($encoded))
+          $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          if ($zipHash -ne "BA940B34FEAA8811FE21F6C8EB73D5636F1D67426F74E9FFDE48DFC01BD7983B") {
+            throw "ZIP checksum mismatch: $zipHash"
+          }
+          Expand-Archive -LiteralPath $zip -DestinationPath "release/unpacked"
+          Copy-Item "release/unpacked/LocalAIStudio.exe" "release/LocalAIStudio.exe"
+          $exeHash = (Get-FileHash "release/LocalAIStudio.exe" -Algorithm SHA256).Hash
+          if ($exeHash -ne "AD7B74A50E4BAC9199F5A8321F8901D64A093B94A70EBC7CFBE273F42D0F6769") {
+            throw "EXE checksum mismatch: $exeHash"
+          }
+
+      - name: Create or update release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          gh release view v1.0.0 *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v1.0.0 `
+              "release/LocalAIStudio.exe" `
+              "release/LocalAIStudio-windows-x64.zip" `
+              --title "LocalAI Studio v1.0.0" `
+              --notes "Windows x64 portable build. EXE SHA-256: AD7B74A50E4BAC9199F5A8321F8901D64A093B94A70EBC7CFBE273F42D0F6769. Models are available through MODEL_DOWNLOAD.md."
+            exit $LASTEXITCODE
+          }
+          gh release upload v1.0.0 `
+            "release/LocalAIStudio.exe" `
+            "release/LocalAIStudio-windows-x64.zip" `
+            --clobber
+          exit $LASTEXITCODE

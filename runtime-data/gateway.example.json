@@ -1,0 +1,60 @@
+{
+  "lan": false,
+  "variables": {
+    "username": "本地用户"
+  },
+  "libraries": {},
+  "prompts": {
+    "通用@1": "请使用中文回答。今天是 {{date}}。",
+    "编程@1": "优先说明约束和可验证的结果。"
+  },
+  "global": [
+    "通用@1"
+  ],
+  "routes": [
+    {
+      "name": "默认",
+      "prefix": "",
+      "key": "",
+      "port": 18089,
+      "upstreamPort": 18080,
+      "enabled": true,
+      "lan": false,
+      "policy": "before",
+      "modules": [],
+      "library": "",
+      "maxChars": 3000,
+      "defaults": {
+        "temperature": 0.7
+      },
+      "clientOverrides": true,
+      "rpm": 0,
+      "dailyTokens": 0,
+      "maxOutput": 0,
+      "logBody": false
+    },
+    {
+      "name": "编程",
+      "prefix": "/coding",
+      "key": "",
+      "port": 18089,
+      "upstreamPort": 18080,
+      "enabled": true,
+      "lan": false,
+      "policy": "before",
+      "modules": [
+        "编程@1"
+      ],
+      "library": "",
+      "maxChars": 3000,
+      "defaults": {
+        "temperature": 0.7
+      },
+      "clientOverrides": true,
+      "rpm": 0,
+      "dailyTokens": 0,
+      "maxOutput": 0,
+      "logBody": false
+    }
+  ]
+}

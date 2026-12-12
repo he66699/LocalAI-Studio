@@ -1,0 +1,11 @@
+{
+  "profile": "Qwen4-35B-A3B-NVFP4",
+  "interval": 10,
+  "close": "托盘",
+  "start": "仅打开管理器",
+  "switch": "等待空闲",
+  "switchRollback": true,
+  "startChat": true,
+  "startGateway": false,
+  "startLegacy": false
+}

@@ -108,15 +108,15 @@ partial class Manager:Form {
  [STAThread]static int Main(string[] args){
   if(args.Length==2&&args[0]=="--self-test")return SelfTest(args[1]);
   if(args.Length>1&&args[0]=="--measure")return Measure(args);
-  bool first;using(var mutex=new System.Threading.Mutex(true,@"Local\LocalAIManager.Portable",out first)){
+  bool first;using(var mutex=new System.Threading.Mutex(true,@"Local\LocalAIStudio.Portable",out first)){
    if(!first){MessageBox.Show("管理器已打开，请查看系统托盘。");return 0;}
    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
    Application.ThreadException+=(s,e)=>MessageBox.Show(e.Exception.Message);
-   try{UseData(dir);Init();Application.Run(new Manager());}catch(Exception ex){MessageBox.Show(ex.Message,"LocalAI Manager");return 1;}
+   try{UseData(dir);Init();Application.Run(new Manager());}catch(Exception ex){MessageBox.Show(ex.Message,"LocalAI Studio");return 1;}
   }return 0;
  }
  Manager(){
-  Text="LocalAI Manager";ShowIcon=false;BackColor=Color.Black;ForeColor=Color.White;Font=new Font("Microsoft YaHei UI",10);Size=new Size(1090,760);MinimumSize=new Size(840,600);StartPosition=FormStartPosition.CenterScreen;
+  Text="LocalAI Studio";ShowIcon=false;BackColor=Color.Black;ForeColor=Color.White;Font=new Font("Microsoft YaHei UI",10);Size=new Size(1090,760);MinimumSize=new Size(840,600);StartPosition=FormStartPosition.CenterScreen;
   pref=ReadConfig(settings);active=TextOf(pref,"profile");
   nav.Dock=DockStyle.Left;nav.Width=185;nav.Padding=new Padding(10,18,0,0);nav.BackColor=Color.FromArgb(13,13,13);
   body.Dock=DockStyle.Fill;foreach(var f in new[]{body,nav}){f.FlowDirection=FlowDirection.TopDown;f.WrapContents=false;f.AutoScroll=true;}

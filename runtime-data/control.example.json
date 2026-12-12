@@ -1,0 +1,12 @@
+{
+  "key": "",
+  "remote": {
+    "enabled": false,
+    "address": "",
+    "port": 18090,
+    "network": "",
+    "key": "",
+    "certificate": "",
+    "privateKey": ""
+  }
+}

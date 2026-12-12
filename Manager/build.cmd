@@ -6,7 +6,7 @@ set "TEMP=%CD%\.build"
 set "TMP=%CD%\.build"
 set "cc=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if not exist "%cc%" set "cc=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-"%cc%" /nologo /utf8output /optimize+ /win32icon:LocalAI-terminal.ico /target:winexe /platform:x64 /codepage:65001 /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /out:LocalAIManager.exe Manager.cs Manager.Runtime.cs Manager.Features.cs Manager.Validation.cs
+"%cc%" /nologo /utf8output /optimize+ /win32icon:LocalAI-terminal.ico /target:winexe /platform:x64 /codepage:65001 /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /out:LocalAIStudio.exe Manager.cs Manager.Runtime.cs Manager.Features.cs Manager.Validation.cs
 if errorlevel 1 goto fail
 "..\Basalt\python\python.exe" -X utf8 -B test_gateway.py
 if errorlevel 1 goto fail
