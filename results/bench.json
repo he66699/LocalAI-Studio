@@ -1,0 +1,124 @@
+[
+  {
+    "config": "qwen4-13g-direct.json",
+    "tests": [
+      {
+        "label": "short",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 211,
+          "completion_tokens": 103,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 211,
+          "prompt_ms": 301.8,
+          "prompt_per_token_ms": 1.43,
+          "prompt_per_second": 699.1,
+          "predicted_n": 103,
+          "predicted_ms": 614.0,
+          "predicted_per_token_ms": 5.961,
+          "predicted_per_second": 167.8,
+          "draft_n": 92,
+          "draft_n_accepted": 88
+        },
+        "seconds": 1.0,
+        "min_free_gib": 4.412849426269531,
+        "max_gpu_mib": 10861.43359375,
+        "sha256": "e2231240b168608135d1c09a2aa8904484b7d3c018d0bb165e5af4c0b5a74479"
+      }
+    ],
+    "load_s": 39.19,
+    "model": "Qwen4-35B-A3B",
+    "error": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+  },
+  {
+    "config": "qwen4-13g-direct-abliterated.json",
+    "tests": [
+      {
+        "label": "short",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 211,
+          "completion_tokens": 103,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 211,
+          "prompt_ms": 254.6,
+          "prompt_per_token_ms": 1.207,
+          "prompt_per_second": 828.8,
+          "predicted_n": 103,
+          "predicted_ms": 563.9,
+          "predicted_per_token_ms": 5.475,
+          "predicted_per_second": 182.7,
+          "draft_n": 88,
+          "draft_n_accepted": 88
+        },
+        "seconds": 0.89,
+        "min_free_gib": 4.3512725830078125,
+        "max_gpu_mib": 10948.01953125,
+        "sha256": "e2231240b168608135d1c09a2aa8904484b7d3c018d0bb165e5af4c0b5a74479"
+      }
+    ],
+    "load_s": 35.14,
+    "model": "Qwen4-35B-A3B-abliterated",
+    "error": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "config": "qwen4-13g-direct.json",
+    "tests": [
+      {
+        "label": "short",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 211,
+          "completion_tokens": 103,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 211,
+          "prompt_ms": 416.2,
+          "prompt_per_token_ms": 1.973,
+          "prompt_per_second": 507.0,
+          "predicted_n": 103,
+          "predicted_ms": 838.8,
+          "predicted_per_token_ms": 8.144,
+          "predicted_per_second": 122.8,
+          "draft_n": 93,
+          "draft_n_accepted": 88
+        },
+        "seconds": 1.33,
+        "min_free_gib": 6.6117095947265625,
+        "max_gpu_mib": 10925.8203125,
+        "sha256": "e2231240b168608135d1c09a2aa8904484b7d3c018d0bb165e5af4c0b5a74479"
+      },
+      {
+        "label": "long",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 59026,
+          "completion_tokens": 61,
+          "total_tokens": 59087,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 59026,
+          "prompt_ms": 7903.5,
+          "prompt_per_token_ms": 0.134,
+          "prompt_per_second": 7468.3,
+          "predicted_n": 61,
+          "predicted_ms": 517.3,
+          "predicted_per_token_ms": 8.48,
+          "predicted_per_second": 117.9,
+          "draft_n": 55,
+          "draft_n_accepted": 51
+        },
+        "seconds": 8.61,
+        "min_free_gib": 4.105712890625,
+        "max_gpu_mib": 10841.04296875,
+        "sha256": "f0011cc9cb40fea1e9826829d7d71d50f263b4493ba854e4fad2117a5d08384a"
+      }
+    ],
+    "load_s": 39.11,
+    "model": "Qwen4-35B-A3B"
+  },
+  {
+    "config": "qwen4-13g-direct-abliterated.json",
+    "tests": [
+      {
+        "label": "short",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 211,
+          "completion_tokens": 103,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 211,
+          "prompt_ms": 409.6,
+          "prompt_per_token_ms": 1.941,
+          "prompt_per_second": 515.1,
+          "predicted_n": 103,
+          "predicted_ms": 680.7,
+          "predicted_per_token_ms": 6.609,
+          "predicted_per_second": 151.3,
+          "draft_n": 89,
+          "draft_n_accepted": 88
+        },
+        "seconds": 1.19,
+        "min_free_gib": 6.738079071044922,
+        "max_gpu_mib": 10870.1875,
+        "sha256": "e2231240b168608135d1c09a2aa8904484b7d3c018d0bb165e5af4c0b5a74479"
+      },
+      {
+        "label": "long",
+        "score": 10,
+        "marks": {
+          "Q1": true,
+          "Q2": true,
+          "Q3": true,
+          "Q4": true,
+          "Q5": true,
+          "Q6": true,
+          "Q7": true,
+          "Q8": true,
+          "Q9": true,
+          "Q10": true
+        },
+        "answers": {
+          "Q1": "CEDAR",
+          "Q2": "R7",
+          "Q3": "LIMA",
+          "Q4": "JADE",
+          "Q5": "19",
+          "Q6": "EAST",
+          "Q7": "UMA",
+          "Q8": "31",
+          "Q9": "GOLD",
+          "Q10": "UNKNOWN"
+        },
+        "usage": {
+          "prompt_tokens": 59026,
+          "completion_tokens": 80,
+          "total_tokens": 59106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 59026,
+          "prompt_ms": 7658.6,
+          "prompt_per_token_ms": 0.13,
+          "prompt_per_second": 7707.2,
+          "predicted_n": 80,
+          "predicted_ms": 507.4,
+          "predicted_per_token_ms": 6.342,
+          "predicted_per_second": 157.7,
+          "draft_n": 76,
+          "draft_n_accepted": 68
+        },
+        "seconds": 8.38,
+        "min_free_gib": 4.349082946777344,
+        "max_gpu_mib": 10804.1875,
+        "sha256": "f0011cc9cb40fea1e9826829d7d71d50f263b4493ba854e4fad2117a5d08384a"
+      }
+    ],
+    "load_s": 35.05,
+    "model": "Qwen4-35B-A3B-abliterated"
+  }
+]

@@ -1,0 +1,4 @@
+Manager/data/
+Manager/.build/
+*.exe
+__pycache__/
