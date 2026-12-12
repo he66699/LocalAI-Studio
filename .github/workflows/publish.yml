@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - "release/parts/**"
+      - "release/parts/exe.*.bin"
       - ".github/workflows/publish.yml"
 
 permissions:
@@ -23,14 +23,21 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
-          $parts = Get-ChildItem "release/parts/LocalAIStudio-windows-x64.zip.b64.part*" |
-            Sort-Object Name
-          if ($parts.Count -ne 4) {
-            throw "Expected four EXE parts, found $($parts.Count)."
+          $parts = Get-ChildItem "release/parts/exe.*.bin" | Sort-Object Name
+          if ($parts.Count -ne 10) {
+            throw "Expected ten EXE parts, found $($parts.Count)."
           }
-          $encoded = ($parts | ForEach-Object { Get-Content -Raw $_.FullName }).Trim()
           $zip = "release/LocalAIStudio-windows-x64.zip"
-          [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String($encoded))
+          $stream = [IO.File]::Create((Join-Path $PWD $zip))
+          try {
+            foreach ($part in $parts) {
+              $bytes = [IO.File]::ReadAllBytes($part.FullName)
+              $stream.Write($bytes, 0, $bytes.Length)
+            }
+          }
+          finally {
+            $stream.Dispose()
+          }
           $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash
           if ($zipHash -ne "BA940B34FEAA8811FE21F6C8EB73D5636F1D67426F74E9FFDE48DFC01BD7983B") {
             throw "ZIP checksum mismatch: $zipHash"
