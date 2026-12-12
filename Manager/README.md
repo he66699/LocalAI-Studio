@@ -2,6 +2,8 @@
 
 Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 LocalAI 目录下，双击 **LocalAIStudio.exe**。Windows 自带的 .NET Framework 4.8 用于界面，后台使用现有 Basalt 便携 Python。双击 build.cmd 可重新编译并运行网关测试。命令行构建可执行 build.cmd --ci。
 
+从 GitHub Release 下载的单文件 EXE 必须放入现有工作区的 `Manager` 文件夹，最终路径应形如 `LocalAI\Manager\LocalAIStudio.exe`。程序会从自身上一级目录读取 `Basalt\configs\qwen4-13g-direct.json`、`Basalt\python\python.exe`、模型目录和 `ChatboxLite`。如果从 Downloads、Release 解压目录或仓库根目录启动，就会提示找不到 Basalt 原始配置。
+
 首次打开只创建本地配置。Manager/data 保存界面设置、预设、密钥、日志、索引和运行时临时文件。构建及自检文件放在 Manager/.build。原始启动脚本、模型、配置和专家分布文件保留在原位置。后台在 Manager/data 内为每个模型创建可写的专家分布缓存，并从预设指定的文件读取初始数据。
 
 ## 模型与 ChatboxLite
