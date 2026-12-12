@@ -87,6 +87,13 @@ partial class Manager
                     if(form.body.Controls.Count<2)throw new Exception("页面未创建 "+name);
                 }
                 foreach(string tier in new[]{"基础","进阶","专家"})form.ParametersPage(tier);
+                var withoutDefault=ReadConfig(gateway);
+                withoutDefault["routes"]=Routes(withoutDefault).Where(route=>TextOf(route,"name")!="默认").ToArray();
+                SaveGateway(withoutDefault);
+                form.AddDefaultRoute(withoutDefault);
+                var restoredGateway=ReadConfig(gateway);
+                if(Routes(restoredGateway).Count(route=>TextOf(route,"name")=="默认"&&TextOf(route,"prefix")=="")!=1)
+                    throw new Exception("默认组别恢复失败");
                 var initial=ReadConfig(Profile(form.active));
                 form.Validate(initial);
                 var output=Path.Combine(dir,"export.json");
@@ -111,7 +118,7 @@ partial class Manager
                 form.exiting=true;
                 form.Close();
             }
-            File.WriteAllText(report,"PASS window frame, caption buttons, drag and resize hit tests, 12 pages, 3 tiers, presets and tray restore",Encoding.UTF8);
+            File.WriteAllText(report,"PASS window frame, caption buttons, drag and resize hit tests, 12 pages, 3 tiers, presets, default API group restore and tray restore",Encoding.UTF8);
             return 0;
         }
         catch(Exception error)

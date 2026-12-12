@@ -260,6 +260,23 @@ partial class Manager:Form {
   }));
   using(form)form.ShowDialog(this);
  }
+ void AddDefaultRoute(D cfg){
+  if(Routes(cfg).Any(route=>TextOf(route,"name")=="默认"))
+   throw new Exception("默认组别已存在");
+  var updated=new D(cfg);
+  var list=Routes(cfg).ToList();
+  list.Add(ParseConfig(js.Serialize(Route("默认",""))));
+  updated["routes"]=list.ToArray();
+  SaveGateway(updated);Go(page);state.Text="   已添加默认组别";
+ }
+ void CopyGatewayData(D cfg){
+  Clipboard.SetText(Pretty(cfg));
+  state.Text="   已复制完整 API 配置";
+ }
+ void CopyRouteData(D item){
+  Clipboard.SetText(Pretty(item));
+  state.Text="   已复制 "+TextOf(item,"name")+" 配置";
+ }
  void GatewayPage(){
   var cfg=ReadConfig(gateway);
   bool lan=Value(cfg,"lan",false);
@@ -268,7 +285,9 @@ partial class Manager:Form {
   Row(Btn(lan?"关闭局域网 API":"启用局域网 API",()=>{
     if(!lan&&!Ask("允许选定分类通过局域网连接？该 API 使用 HTTP。"))return;
     cfg["lan"]=!lan;SaveGateway(cfg);Go(page);
-   }),Btn("添加分类",()=>RouteEditor(cfg,ParseConfig(js.Serialize(Route("新分类","/new"))),true)));
+   }),Btn("添加分类",()=>RouteEditor(cfg,ParseConfig(js.Serialize(Route("新分类","/new"))),true)),
+    Btn("添加默认组别",()=>AddDefaultRoute(cfg)),
+    Btn("一键复制配置数据",()=>CopyGatewayData(cfg)));
   L("各分类可独立控制局域网访问。修改端口或局域网设置后，点击应用监听。",52);
   foreach(D route in Routes(cfg)){
    var item=route;
@@ -276,7 +295,8 @@ partial class Manager:Form {
     (Value(item,"enabled",true)?"已启用":"已关闭")+"  ·  "+TextOf(item,"policy"),41).ForeColor=green;
    Row(Btn("编辑分类",()=>RouteEditor(cfg,item,false)),
     Btn("复制地址",()=>Clipboard.SetText("http://127.0.0.1:"+item["port"]+item["prefix"]+"/v1")),
-    Btn("复制密钥",()=>Clipboard.SetText((string)item["key"])));
+    Btn("复制密钥",()=>Clipboard.SetText((string)item["key"])),
+    Btn("复制分类 JSON",()=>CopyRouteData(item)));
   }
   if(File.Exists(gateway+".bak"))Row(Btn("回滚上一版网关配置",()=>{
    if(Ask("恢复上次保存前的网关设置和密钥？")){SaveGateway(ReadConfig(gateway+".bak"));Go(page);}

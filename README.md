@@ -6,8 +6,8 @@ LocalAI Studio 是一个面向 Windows x64 的便携式本地智能工作台。�
 
 - [LocalAIStudio.exe](https://github.com/he66699/LocalAI-Studio/releases/latest/download/LocalAIStudio.exe)
 - [LocalAIStudio-windows-x64.zip](https://github.com/he66699/LocalAI-Studio/releases/latest/download/LocalAIStudio-windows-x64.zip)
-- ZIP SHA-256：`BA940B34FEAA8811FE21F6C8EB73D5636F1D67426F74E9FFDE48DFC01BD7983B`
-- EXE SHA-256：`AD7B74A50E4BAC9199F5A8321F8901D64A093B94A70EBC7CFBE273F42D0F6769`
+- Release 同时提供 `checksums.txt`，列出实际下载资产的 SHA-256
+- 本机验证构建 EXE SHA-256：`2A0B3CC46A8D9C69F9C200C81ADC434F6A4022FC7E66D9AF040220265498C2C4`
 - Qwen4 模型下载方式：[MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md)
 - 无密钥运行数据参考：[runtime-data](runtime-data)
 
@@ -45,6 +45,7 @@ LocalAI/
 - 支持本地 OpenAI 兼容 EXE 作为额外推理引擎。
 - 基础、进阶、专家三级参数，预设支持新建、复制、导入、导出、备份和恢复。
 - 分类 API 支持独立 Key、路径、端口、限流、提示词模块和局域网开关。
+- API 页面支持添加默认组别、一键复制完整配置，并可单独复制每个分类的 JSON。
 - 提示词支持动态变量、自定义变量、条件判断、版本组合、历史版本与回滚。
 - 本地知识库默认关键词检索，语义检索按需启动。
 - 低频 GPU、磁盘、SSD 健康、分类请求与 Token 使用统计。

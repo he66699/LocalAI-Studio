@@ -19,6 +19,8 @@ Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 Loc
 
 分类网关默认使用 127.0.0.1:18089，支持 /v1/models 与 /v1/chat/completions，包含 SSE 流式响应。分类独立配置端口、前缀、Key、上游、注入顺序、模型和采样默认值。修改监听端口或范围后点「应用监听 / 启动」。分类局域网访问需要同时打开总开关和该分类的局域网选项。原 BasaltLan 使用自己的地址、密钥和提示词。
 
+「添加默认组别」会恢复一个名称为“默认”、根路径为 `/v1` 的标准分类，已有同名分类时不会重复添加。「一键复制配置数据」把完整的 gateway 配置 JSON 放入剪贴板；每个分类还有独立的「复制分类 JSON」按钮。复制内容包含 API Key，只应粘贴到可信的本地工具或私密配置中。
+
 远程管理默认关闭。在「远程管理」填写监听 IPv4、来源网段、HTTPS 端口、PEM 证书和私钥，单独设置管理 Key。客户端需信任该证书，使用 Authorization Bearer 管理 Key。可调用 GET /control/status 和 /control/profiles，以及 POST /control/start、/control/switch、/control/stop、/control/gateway、/control/chatbox。启停模型传 {"profile":"预设名称"}，网关和 ChatboxLite 传 {"enabled":true}，stop 传 {}。本机控制监听 127.0.0.1:18088。
 
 ## 提示词与知识库
@@ -30,12 +32,12 @@ Windows x64 便携版。将 Manager、Basalt 和 ChatboxLite 留在同一个 Loc
 ~~~json
 {
   "笔记": {
-    "path": "E:/Notes",
+    "path": "<资料目录>",
     "embedding": {
       "model": "embed",
-      "executable": "E:/Engines/llama-server.exe",
+      "executable": "<嵌入引擎 EXE>",
       "arguments": [
-        "-m", "E:/Models/embedding.gguf",
+        "-m", "<嵌入模型文件>",
         "--host", "127.0.0.1", "--port", "{port}",
         "--alias", "embed", "--embeddings", "--pooling", "mean"
       ]

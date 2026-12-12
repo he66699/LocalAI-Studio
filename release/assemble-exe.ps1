@@ -1,36 +1,31 @@
 param(
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot "release")
+    [string]$OutputDirectory = $PSScriptRoot
 )
 
 $ErrorActionPreference = "Stop"
-$parts = Get-ChildItem (Join-Path $PSScriptRoot "parts/exe.*.bin") | Sort-Object Name
-if ($parts.Count -ne 10) {
-    throw "Expected ten EXE parts, found $($parts.Count)."
-}
-
 New-Item -ItemType Directory -Force $OutputDirectory | Out-Null
-$zip = Join-Path $OutputDirectory "LocalAIStudio-windows-x64.zip"
-$stream = [IO.File]::Create($zip)
+$manager = Join-Path (Split-Path $PSScriptRoot -Parent) "Manager"
+$compiler = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+Push-Location $manager
 try {
-    foreach ($part in $parts) {
-        $bytes = [IO.File]::ReadAllBytes($part.FullName)
-        $stream.Write($bytes, 0, $bytes.Length)
+    & $compiler /nologo /utf8output /optimize+ /win32icon:LocalAI-terminal.ico `
+        /target:winexe /platform:x64 /codepage:65001 `
+        /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll `
+        /out:LocalAIStudio.exe Manager.cs Manager.Runtime.cs Manager.Features.cs Manager.Validation.cs
+    if ($LASTEXITCODE -ne 0) {
+        throw "C# compilation failed: $LASTEXITCODE"
     }
 }
 finally {
-    $stream.Dispose()
+    Pop-Location
 }
 
+$exe = Join-Path $OutputDirectory "LocalAIStudio.exe"
+$zip = Join-Path $OutputDirectory "LocalAIStudio-windows-x64.zip"
+Copy-Item (Join-Path $manager "LocalAIStudio.exe") $exe -Force
+Compress-Archive -LiteralPath $exe -DestinationPath $zip -Force
 $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash
-if ($zipHash -ne "BA940B34FEAA8811FE21F6C8EB73D5636F1D67426F74E9FFDE48DFC01BD7983B") {
-    throw "ZIP checksum mismatch: $zipHash"
-}
-
-$unpacked = Join-Path $OutputDirectory "unpacked"
-Expand-Archive -LiteralPath $zip -DestinationPath $unpacked -Force
-$exe = Join-Path $unpacked "LocalAIStudio.exe"
 $exeHash = (Get-FileHash $exe -Algorithm SHA256).Hash
-if ($exeHash -ne "AD7B74A50E4BAC9199F5A8321F8901D64A093B94A70EBC7CFBE273F42D0F6769") {
-    throw "EXE checksum mismatch: $exeHash"
-}
-Write-Host "Verified $exe"
+"LocalAIStudio.exe  $exeHash" | Set-Content (Join-Path $OutputDirectory "checksums.txt")
+"LocalAIStudio-windows-x64.zip  $zipHash" | Add-Content (Join-Path $OutputDirectory "checksums.txt")
+Write-Host "Built $exe"
