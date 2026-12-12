@@ -20,8 +20,8 @@
 
 | 项目 | 命令或入口 | 结果 |
 |---|---|---|
-| C# 管理器编译 | `Manager/build.cmd --ci` | 通过，生成 121,344 字节 x64 EXE |
-| 网关 unittest | `python -B test_gateway.py` | 3/3 通过，耗时 0.139 秒 |
+| C# 管理器最终图标编译 | `build.cmd` 的同一组编译参数 | 通过，生成 94,720 字节 x64 EXE |
+| 网关 unittest | `python -B test_gateway.py` | 3/3 通过，耗时 0.145 秒 |
 | 界面自检 | `LocalAIManager.exe --self-test` | 通过 |
 | 生命周期 | GUI 退出后请求流式 SSE | 通过，输出到达 `[DONE]` |
 | 测试后清理 | 进程与监听端口检查 | 无 Manager、Python 测试进程或测试端口残留 |
