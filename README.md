@@ -11,6 +11,32 @@ LocalAI Studio 是一个面向 Windows x64 的便携式本地智能工作台。�
 - Qwen4 模型下载方式：[MODEL_DOWNLOAD.md](MODEL_DOWNLOAD.md)
 - 无密钥运行数据参考：[runtime-data](runtime-data)
 
+## 安装到现有工作区
+
+Release 中的 `LocalAIStudio.exe` 是管理器组件，不包含 Basalt、ChatboxLite 或模型权重。它必须放回现有 LocalAI 工作区再启动。
+
+1. 下载 `LocalAIStudio.exe`。
+2. 放入现有工作区的 `Manager` 文件夹，路径形如 `LocalAI\Manager\LocalAIStudio.exe`。
+3. 确认同级仍存在 `Basalt\configs\qwen4-13g-direct.json`、`Basalt\python\python.exe` 和 `ChatboxLite`。
+4. 从 `LocalAI\Manager\LocalAIStudio.exe` 启动。
+
+正确结构：
+
+```text
+LocalAI/
+  Manager/
+    LocalAIStudio.exe
+  Basalt/
+    configs/
+      qwen4-13g-direct.json
+      qwen4-13g-direct-abliterated.json
+    models/
+    python/
+  ChatboxLite/
+```
+
+不要直接从 Downloads、Release 解压目录或仓库根目录运行 EXE。出现“找不到 Basalt 原始配置”表示程序不在现有工作区的 `Manager` 文件夹内，或者 `Basalt` 不在它的上一级目录。
+
 ## 特点
 
 - 极简 WinForms 管理器，使用系统自带 .NET Framework 4.8，不安装运行库。
@@ -85,4 +111,4 @@ Basalt\.venv\Scripts\python.exe -B tests\serial_bench.py 9
 
 ## 仓库范围
 
-仓库包含管理器源码、构建脚本、图标、模型下载脚本、测试脚本、测试成绩、项目经验，以及去除真实密钥后的运行数据参考。Windows EXE 由 GitHub Actions 从校验分块生成并发布到 `v1.0.0` Release。两个模型权重合计 64.046 GiB，继续保存在公开模型仓库中并由固定下载脚本获取。仓库不包含 Basalt 运行时、ChatboxLite、真实 API Key、证书或 TLS 私钥。
+仓库包含管理器源码、构建脚本、图标、最终管理器 EXE、模型下载脚本、测试脚本、测试成绩、项目经验，以及去除真实密钥后的运行数据参考。两个模型权重合计 64.046 GiB，继续保存在公开模型仓库中并由固定下载脚本获取。仓库不包含 Basalt 运行时、ChatboxLite、真实 API Key、证书或 TLS 私钥。
