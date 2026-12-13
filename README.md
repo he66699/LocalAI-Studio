@@ -1,5 +1,16 @@
 # LocalAI Studio
 
+## 新版 Windows 桌面工作台
+
+[Studio 源码与安装说明](Studio/README.md) · [模型配置](Studio/models) · [Open WebUI 许可证](Studio/frontend/upstream/LICENSE)
+
+新版使用 WebView2 和 Svelte，支持本地模型路径与参数管理、流式聊天、上游渠道、按 Key 分组的提示词注入、局域网关与请求日志。模型需要手动启动。请按新版说明构建并保留配套目录。
+
+## 旧版 Manager
+
+以下下载和操作说明适用于旧版 v1.1.0。新版使用独立的数据目录。
+
+
 LocalAI Studio 是一个面向 Windows x64 的便携式本地智能工作台。它复用现有的 Basalt 和 ChatboxLite 工作区，提供模型启动、串行切换、参数优化、预设与回滚、分类 API、提示词版本、知识库、硬件监控、资源保护、后台服务和独立远程管理。
 
 ## 下载

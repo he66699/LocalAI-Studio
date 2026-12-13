@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "Basalt\\models\\Qwen4-35B-A3B-abliterated-NVFP4.basalt",
+      "gpu": "0",
+      "max-context": 128000,
+      "kv": "int8"
+    }
+  ],
+  "engine": {
+    "vision": "dynamic",
+    "fit-max-tokens": true,
+    "ple-io": "direct",
+    "resident-experts": true,
+    "expert-profile": "Basalt/cache/expert-profiles/qwen4exp-40x256-learned.prof",
+    "expert-profile-save": "Basalt/cache/expert-profiles/qwen4exp-40x256-learned.prof",
+    "expert-profile-save-every": 10,
+    "ram-reserve-mib": 0,
+    "resident-budget-gib": 13.0,
+    "vram-reserve-mib": 1536,
+    "max-running": 1,
+    "prompt-cache": 0,
+    "checkpoint-pool-mib": 0,
+    "conversation-cache-disk-mib": 0,
+    "ple-row-cache": 2097152
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18080
+  }
+}
